@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-vt: "VT323", monospace;
+  --font-silk: "Silkscreen", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-xp-blue: var(--xp-blue);
+  --color-xp-sky: var(--xp-sky);
+  --color-xp-grass: var(--xp-grass);
+  --color-cream: var(--cream);
+  --color-boom: var(--boom);
+  --color-hotpink: var(--hotpink);
+  --color-bubble-cyan: var(--bubble-cyan);
+  --color-bubble-yellow: var(--bubble-yellow);
+  --color-teal: var(--teal);
+  --color-heart: var(--heart);
+  --color-sky: var(--sky);
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-candy: var(--candy);
+  --color-periwinkle: var(--periwinkle);
+  --color-lemon: var(--lemon);
+  --color-mint: var(--mint);
+  --color-baby: var(--baby);
+  --color-lilac: var(--lilac);
+  --color-sun: var(--sun);
+  --color-diamond: var(--diamond);
+}
+
+:root {
+  --background: oklch(0.12 0.02 280);
+  --foreground: oklch(0.99 0 0);
+  --primary: oklch(0.62 0.27 350);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.15 0 0);
+  --xp-blue: oklch(0.5 0.2 262);
+  --xp-sky: oklch(0.68 0.14 240);
+  --xp-grass: oklch(0.6 0.17 140);
+  --cream: oklch(0.95 0.02 95);
+  --boom: oklch(0.66 0.2 45);
+  --hotpink: oklch(0.6 0.28 345);
+  --bubble-cyan: oklch(0.82 0.13 210);
+  --bubble-yellow: oklch(0.93 0.17 105);
+  --teal: oklch(0.72 0.07 195);
+  --heart: oklch(0.58 0.24 27);
+  --sky: oklch(0.8 0.09 235);
+  --night: oklch(0.25 0.06 275);
+  --ink: oklch(0.12 0 0);
+  --paper: oklch(0.99 0 0);
+  --candy: oklch(0.78 0.11 350);
+  --periwinkle: oklch(0.7 0.13 270);
+  --lemon: oklch(0.93 0.11 100);
+  --mint: oklch(0.94 0.06 160);
+  --baby: oklch(0.82 0.1 235);
+  --lilac: oklch(0.7 0.2 310);
+  --sun: oklch(0.88 0.15 95);
+  --diamond: oklch(0.5 0.22 260);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-snap-type: y proximity; }
+  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-vt); overflow-x: hidden; -webkit-font-smoothing: none; }
+}
+
+@utility glow { text-shadow: 0 0 6px currentColor, 0 0 18px currentColor, 0 0 36px var(--hotpink); }
+@utility glow-soft { text-shadow: 0 0 8px color-mix(in oklab, var(--paper) 80%, transparent), 0 0 24px color-mix(in oklab, var(--hotpink) 60%, transparent); }
+@utility pixel-shadow { box-shadow: 4px 4px 0 var(--ink); }
+@utility scene { position: relative; isolation: isolate; min-height: 100svh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start; }
+@utility xp-title { background: linear-gradient(180deg, oklch(0.62 0.18 255), var(--xp-blue) 45%, oklch(0.42 0.2 262)); }
+@utility hearts-bg {
+  background:
+    radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--paper) 35%, transparent), transparent 25%),
+    radial-gradient(circle at 80% 70%, color-mix(in oklab, var(--candy) 70%, transparent), transparent 30%),
+    var(--hotpink);
+}
+@utility dots-bg { background-color: var(--periwinkle); background-image: radial-gradient(color-mix(in oklab, var(--paper) 35%, transparent) 2px, transparent 2px); background-size: 14px 14px; }
+@utility stars-bg {
+  background-color: var(--night);
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, var(--paper), transparent), radial-gradient(1px 1px at 90px 70px, var(--paper), transparent), radial-gradient(2px 2px at 150px 160px, var(--paper), transparent), radial-gradient(1px 1px at 60px 120px, var(--paper), transparent);
+  background-size: 200px 200px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@utility xp-bg { background: linear-gradient(180deg, var(--xp-sky) 0%, oklch(0.85 0.06 230) 55%, var(--xp-grass) 56%, oklch(0.5 0.16 140) 100%); }
+
+@keyframes twinkle { from { opacity: .7 } to { opacity: 1 } }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes shake { 0%,100% { transform: translate(0) } 25% { transform: translate(-3px,2px) } 50% { transform: translate(3px,-2px) } 75% { transform: translate(-2px,-3px) } }
+@keyframes drift { from { transform: translateX(-30%) } to { transform: translateX(130vw) } }
+.animate-floaty { animation: floaty 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 12s linear infinite; }
+.animate-shake { animation: shake .25s steps(2) infinite; }
+.animate-drift { animation: drift 30s linear infinite; }
+
+@keyframes scene-flash { 0% { opacity: .55 } 100% { opacity: 0 } }
+@keyframes scene-punch { 0% { transform: scale(1.08); filter: saturate(1.6) brightness(1.15) } 100% { transform: scale(1); filter: none } }
+.scene-flash { animation: scene-flash .22s ease-out; }
+.scene-punch > * { animation: scene-punch .35s cubic-bezier(.2,1.4,.4,1); }
+
+.lyric-strip { display: inline-block; max-width: calc(100vw - 32px); background: var(--paper); padding: 0 8px; font-family: var(--font-vt); font-weight: 400; line-height: 1; letter-spacing: 0; }
+.moon-scene { background: var(--night); }
+.phone-qr svg { display: block; width: 192px; height: 192px; }
+.phone-qr svg path:first-of-type { fill: var(--paper); }
+.phone-qr svg path:last-of-type { fill: var(--ink); }
+.moon-glow { filter: drop-shadow(0 0 20px color-mix(in oklab, var(--cream) 30%, transparent)); }
+.letter-reveal { filter: drop-shadow(0 0 12px color-mix(in oklab, var(--paper) 24%, transparent)); }
+.letter-signature { text-shadow: 0 0 8px color-mix(in oklab, var(--hotpink) 25%, transparent); }
+.moon-constellation { background-image: radial-gradient(var(--paper) 1px, transparent 1px); background-size: 67px 83px; }
+.beat-lettering { width: 3.3em; height: 1.5em; display: grid; place-items: center; }
+@keyframes beat-shutter { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes beat-tilt { 0% { transform: rotate(-9deg) scaleX(1.18); } 45% { transform: rotate(6deg) scaleX(.92); } 100% { transform: rotate(-2deg) scaleX(1); } }
+.beat-shutter, .scene-punch > .beat-shutter { animation: beat-shutter .18s steps(5) both; }
+.beat-tilt { animation: beat-tilt .32s steps(3) both; }
+@media (prefers-reduced-motion: reduce) {
+  .beat-shutter, .scene-punch > .beat-shutter, .beat-tilt { animation: none; }
+}
